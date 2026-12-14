@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>세 시에 만나 • 서울 세 동네 코스</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ea;color:#163f37;font:16px/1.65 system-ui,sans-serif;word-break:keep-all}main{max-width:760px;margin:auto;padding:32px 17px}header{background:#124b40;color:#fff6df;padding:28px;border-radius:24px;position:relative;overflow:hidden}h1{font-size:clamp(32px,6vw,50px);letter-spacing:-2px;margin:10px 0}svg{position:absolute;right:2%;top:12%;width:32%}small,time{font:bold 13px monospace;letter-spacing:1px;color:#ad4424}header small{color:#ffc387}nav,.links{display:flex;gap:8px;flex-wrap:wrap}nav{margin:20px 0}button,a{cursor:pointer;font:bold 14px system-ui;border:1px solid #ced6cc;background:white;color:inherit;padding:12px 14px;border-radius:12px;text-decoration:none}nav button{flex:1;font-size:17px;padding:13px 2px}button[aria-pressed=true],.primary{background:#154e42;color:white}h2,h3,p{margin:6px 0 12px}h2{font-size:25px;letter-spacing:-1px}h3{font-size:21px;line-height:1.35}article,details{background:white;border-radius:18px;padding:20px;margin-top:14px}summary{cursor:pointer;font-weight:bold}address,footer{font:14px/1.65 system-ui;color:#536760}aside{border-left:2px dashed #bba887;margin:0 16px;padding:16px 0 2px 21px;font-size:15px}aside a{display:inline-block;margin-top:8px}footer{padding:20px 3px}#share{width:100%;background:#ffd0a4;border:none}a:hover,button:hover{outline:2px solid #d58351}@media(max-width:500px){header{padding:19px}svg{top:23%}header div{font-size:13px}article{padding:16px}}
+</style>
+<main><header><small>SEOUL • 15:00 — 20:00</small><h1>세 시에 만나</h1><div>셋이서 커피 한 잔, 저녁 한 상</div>
+<svg viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="96" cy="114" rx="88" ry="11" fill="#09362f"/><g fill="#ffb477" stroke="#fff4d5" stroke-width="5"><path d="M131 12h50q3 51-25 51t-25-51Z"/><path d="M156 63v48m-24 0h48M83 62q53-9 26 27H87" fill="none"/></g><path fill="#fff4d5" d="M15 54h81q0 60-40 60T15 54"/><ellipse cx="55" cy="56" rx="37" ry="7" fill="#833d2a"/><path d="M44 41q10-8 0-15t0-15M65 40q10-7 0-18" stroke="#ffcb90" stroke-width="4" fill="none"/></svg></header>
+<nav><button>합정</button><button>신도림</button><button>삼각지</button></nav><section></section>
+<footer>3인 기준 추천 일정 · 예약 전 방문일의 휴무와 브레이크타임, 3인 좌석을 확인해 줘. 도보 시간은 예상치야. 네이버 지도와 카카오맵에서 실제 경로를 확인할 수 있어.</footer><button id="share">이 코스 링크 복사</button></main>
+<script>
+const plans=[
+['hapjeong','커피와 숯불구이','합정역에서 만나 토정로 쪽으로 내려갔다가 저녁엔 역 근처로 돌아오는 코스야.','일산 광역버스 → 합정역|태릉입구역 → 6호선 직통|정왕역 → 4호선 사당역 → 2호선 합정역',
+['빈브라더스 합정','마포구 토정로 35-1 1층',35431552,37.5457277,126.9149863,'원두를 다르게 골라 마셔 봐. 드립커피는 7,500원, 아메리카노는 6,500원이야.'],
+'10~15분 • 합정역 쪽으로 돌아와 양화로를 건너 월드컵로1길로 들어가자.',
+['양화정','마포구 월드컵로1길 17',18364083,37.5494572,126.9119916,'한돈양념구이 3인분에 맥주 한 잔. 고기만 66,000원이고, 마무리는 냉면을 추천해.','02-323-5777']],
+['sindorim','닭갈비에 볶음밥까지','경인로를 따라 이동해서 식사 후 신도림역으로 돌아가기 편해.','일산 광역버스 → 합정역 → 2호선 신도림역|태릉입구역 → 7호선 대림역 → 2호선 신도림역|정왕역 → 4호선 금정역 → 1호선 신도림역',
+['스타벅스 신도림힐스테이트점','구로구 경인로 625',1616828725,37.50686,126.884638,'신도림역에서 경인로를 따라 구로역 방향으로 걸어가자. 커피에 케이크 하나만 나눠 먹고 저녁을 위해 배를 남겨 두자.'],
+'7~12분 • 경인로를 따라 신도림역 방향으로 돌아와 푸르지오 1차 상가 2층으로 올라가자.',
+['신도림 이도식당','구로구 경인로 661 신도림 1차 푸르지오 2층 243호',75209465,37.5092078,126.8874977,'치즈닭갈비를 가운데 놓고 시원한 맥주를 곁들이자. 매콤할 땐 막국수를 나누고 마지막엔 볶음밥!','0507-1342-7669']],
+['samgakji','용리단길 빵집과 미나리 한 상','세 코스 중 카페와 식당이 가장 가까워. 삼각지역에서 만나 신용산역 쪽으로 걸어가자.','일산 광역버스 → 합정역 → 6호선 삼각지역|태릉입구역 → 6호선 직통|정왕역 → 4호선 직통',
+['테디뵈르하우스 용산점','용산구 한강대로40가길 42 1층',1125171430,37.5316404,126.9725242,'아몬드 크루아상과 뺑오쇼콜라를 나눠 먹자. 대기가 길면 빵은 포장하고 근처에 세 자리가 있는 카페로 옮겨도 좋아.'],
+'4~7분 • 한강대로40길 쪽으로 이동해. 일찍 도착하면 용리단길 골목을 한 바퀴 둘러보자.',
+['능동미나리 신용산점','용산구 한강대로40길 28 1·2층',1036043935,37.5301337,126.970809,'미나리 곰탕과 육회 비빔밥은 각각 15,000원. 전을 함께 주문해 소주 한 잔 곁들이고 따뜻한 국물로 마무리하자.','0507-1388-1035']]]
+const buttons=[...document.querySelectorAll('nav button')],link=(url,label,c='')=>'<a target="_blank" rel="noopener" class="'+c+'" href="'+url+'">'+label+' ↗</a>',point=v=>encodeURIComponent(v[0])+','+v[3]+','+v[4]
+function card(v){
+let [name,addr,id,y,x,desc,tel]=v,map='https://map.naver.com/p/entry/place/'+id
+return '<article><time>'+(tel?'17:30 — 20:00　저녁과 술':'15:00 — 17:00　카페')+'</time><h3>'+name+'</h3><address>'+addr+(tel?' · '+tel:'')+'</address><p>'+desc+'</p><div class="links">'+(tel?(id===18364083?'':link(map+'?lng='+x+'&lat='+y+'&placePath=%2Fbooking%3Fentry%3Dplt&entry=plt&searchType=place','네이버 예약','primary'))+link('tel:'+tel,'예약 문의',id===18364083?'primary':''):link('https://map.kakao.com/link/to/'+point(v),'카페 길찾기','primary'))+link(map,'지도 · 영업시간')+'</div></article>'}
+function show(){
+let i=Math.max(0,plans.findIndex(p=>'#'+p[0]===location.hash)),[key,title,intro,route,c,walk,d]=plans[i]
+buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);b.onclick=()=>location.hash=plans[j][0]})
+document.querySelector('section').innerHTML='<h2>'+title+'</h2>'+intro+'<details><summary>세 사람의 대중교통 경로</summary><p>'+route.split('|').join('</p><p>')+'</p>태릉 쪽은 태릉입구역 출발 기준이야. 선수촌 정류장 출발이면 역까지 이동 시간을 더해 줘.</details>'+card(c)+'<aside><time>17:00　이동</time><br>'+walk+'<br>'+link('https://map.kakao.com/?sName='+encodeURIComponent(c[0])+'&eName='+encodeURIComponent(d[0]),'카페 → 식당 길찾기')+'</aside>'+card(d)
+let b=document.querySelector('#share');b.textContent='이 코스 링크 복사';b.onclick=async()=>{let url='https://hilee-lgtm.github.io/seafood-guide/seoul.html#'+key;try{await navigator.clipboard.writeText(url);b.textContent='링크를 복사했어!'}catch{prompt('링크 복사',url)}}}
+onhashchange=show;show()
+</script></html>
